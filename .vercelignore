@@ -1,0 +1,18 @@
+# Raw source videos
+*.mp4
+clips/
+
+# Backup & reference skill folders
+lets-scroll*
+skills/
+
+# Temporary scripts, logs & OS metadata
+*.py
+*.sh
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+node_modules/
+.git/
+

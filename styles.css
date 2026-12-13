@@ -1,0 +1,1307 @@
+/* ==========================================================================
+   NOIR & EMBER — Luxury Editorial Design System
+   Palette: Obsidian (#050505), Bone (#F5F2EB), Champagne (#A8A29E), Ember (#D97706 / #F59E0B)
+   ========================================================================== */
+
+:root,
+.sw-root {
+  --bg: #050505;
+  --sw-bg: #050505;
+  --bone: #F5F2EB;
+  --sw-ink: #F5F2EB;
+  --champagne: #A8A29E;
+  --sw-ink-soft: #A8A29E;
+  --ember: #D97706;
+  --ember-bright: #F59E0B;
+  --sw-accent: #D97706;
+  --hairline: rgba(245, 242, 235, 0.12);
+  --hairline-strong: rgba(245, 242, 235, 0.24);
+  --glass-bg: rgba(10, 10, 10, 0.68);
+  --glass-border: rgba(245, 242, 235, 0.14);
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --sw-font-display: var(--font-serif);
+  --sw-font-body: var(--font-sans);
+  --rail-pad: clamp(20px, 4.5vw, 68px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--bone);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--bone);
+  overflow-x: hidden;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+/* Lock scroll while preloader is active */
+body.is-loading {
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* ==========================================================================
+   MINIMAL EDITORIAL PRELOADER
+   ========================================================================== */
+.ne-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #050505;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 24px;
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s;
+}
+
+.ne-preloader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ne-preloader__brand {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--bone);
+}
+
+.ne-preloader__brand span {
+  font-style: italic;
+  color: var(--ember-bright);
+  font-weight: 300;
+}
+
+.ne-preloader__meter {
+  width: min(320px, 76vw);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ne-preloader__bar {
+  width: 100%;
+  height: 1px;
+  background: var(--hairline);
+  position: relative;
+  overflow: hidden;
+}
+
+.ne-preloader__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  background: linear-gradient(90deg, var(--ember), var(--ember-bright));
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.12s linear;
+}
+
+.ne-preloader__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+
+.ne-preloader__pct {
+  color: var(--bone);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   FIXED TOP NAVIGATION BAR
+   ========================================================================== */
+.ne-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(16px, 2.2vw, 26px) var(--rail-pad);
+  border-bottom: 1px solid var(--hairline);
+  background: linear-gradient(180deg, rgba(5, 5, 5, 0.88) 0%, rgba(5, 5, 5, 0.42) 70%, transparent 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.ne-logo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ne-logo__wordmark {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bone);
+}
+
+.ne-logo__amp {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ember-bright);
+}
+
+.ne-logo__tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  border-left: 1px solid var(--hairline);
+  padding-left: 10px;
+}
+
+.ne-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.8vw, 40px);
+}
+
+.ne-nav__link {
+  background: transparent;
+  border: 0;
+  padding: 6px 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  cursor: pointer;
+  position: relative;
+  transition: color 0.25s ease;
+  text-decoration: none;
+}
+
+.ne-nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--ember-bright);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ne-nav__link:hover,
+.ne-nav__link.is-active {
+  color: var(--bone);
+}
+
+.ne-nav__link:hover::after,
+.ne-nav__link.is-active::after {
+  transform: scaleX(1);
+}
+
+.ne-nav__link--reserve {
+  color: var(--ember-bright);
+  border: 1px solid rgba(245, 158, 11, 0.36);
+  padding: 8px 16px;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.ne-nav__link--reserve::after {
+  display: none;
+}
+
+.ne-nav__link--reserve:hover {
+  background: var(--ember-bright);
+  color: #050505;
+  border-color: var(--ember-bright);
+}
+
+/* ==========================================================================
+   CANVAS STAGE & SEAMLESS #050505 STUDIO BLENDING
+   ========================================================================== */
+.ne-scrollbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 70;
+  background: rgba(245, 242, 235, 0.06);
+  pointer-events: none;
+}
+
+.ne-scrollbar__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--ember), var(--ember-bright));
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.ne-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #050505;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ne-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Studio #050505 perimeter blending mask — zero visible canvas edge or studio cast */
+.ne-studio-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #050505 0%, rgba(5, 5, 5, 0.65) 12%, transparent 28%, transparent 72%, rgba(5, 5, 5, 0.65) 88%, #050505 100%),
+    linear-gradient(180deg, rgba(5, 5, 5, 0.72) 0%, transparent 16%, transparent 88%, rgba(5, 5, 5, 0.78) 100%);
+}
+
+/* ==========================================================================
+   SCROLL TRACK & EDITORIAL COPY LAYER
+   ========================================================================== */
+.ne-track {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  pointer-events: none;
+}
+
+.ne-copylayer {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.ne-act {
+  position: fixed;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+/* Asymmetric Margin Rails so text never obscures the center burger */
+.ne-rail {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(30vw, 410px);
+  pointer-events: auto;
+}
+
+.ne-rail--left {
+  left: var(--rail-pad);
+  text-align: left;
+}
+
+.ne-rail--right {
+  right: var(--rail-pad);
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.ne-rail--hero {
+  top: 48%;
+  width: min(33vw, 460px);
+}
+
+/* Typography Specs */
+.ne-micro {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ember-bright);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ne-micro__rule {
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: var(--ember);
+}
+
+.ne-display {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 6vw, 6.5rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: var(--bone);
+  margin: 18px 0 0;
+  text-shadow: 0 10px 40px rgba(5, 5, 5, 0.85);
+}
+
+.ne-display em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--bone);
+}
+
+.ne-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(2.15rem, 3.8vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--bone);
+  margin: 16px 0 0;
+  text-shadow: 0 8px 32px rgba(5, 5, 5, 0.9);
+}
+
+.ne-headline em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--ember-bright);
+}
+
+.ne-body {
+  margin: 18px 0 0;
+  font-family: var(--font-sans);
+  font-size: clamp(0.92rem, 1.05vw, 1.02rem);
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--champagne);
+  max-width: 36ch;
+}
+
+/* Monospace Tasting Notes / Culinary Specs */
+.ne-specs {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 340px;
+}
+
+.ne-specs li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+
+.ne-rail--right .ne-specs li {
+  flex-direction: row-reverse;
+}
+
+.ne-specs__val {
+  color: var(--bone);
+  white-space: nowrap;
+}
+
+/* Hero Scroll Cue */
+.ne-scrollcue {
+  position: fixed;
+  left: var(--rail-pad);
+  bottom: clamp(24px, 4vh, 42px);
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.ne-scrollcue__line {
+  width: 1px;
+  height: 44px;
+  background: var(--hairline);
+  position: relative;
+  overflow: hidden;
+}
+
+.ne-scrollcue__line::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: var(--ember-bright);
+  animation: ne-scroll-drop 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.ne-scrollcue__label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+
+@keyframes ne-scroll-drop {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(200%);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   ROUTE PROGRESS RAIL (RIGHT MARGIN)
+   ========================================================================== */
+.ne-route {
+  position: fixed;
+  right: clamp(12px, 1.6vw, 24px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 4px;
+}
+
+.ne-route::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  left: 50%;
+  width: 1px;
+  background: var(--hairline);
+  transform: translateX(-50%);
+}
+
+.ne-route__dot {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+.ne-route__dot i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(245, 242, 235, 0.28);
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ne-route__dot:hover i {
+  background: var(--bone);
+  transform: scale(1.4);
+}
+
+.ne-route__dot.is-active i {
+  background: var(--ember-bright);
+  transform: scale(1.65);
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.16);
+}
+
+.ne-route__tip {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bone);
+  background: rgba(5, 5, 5, 0.85);
+  border: 1px solid var(--hairline);
+  padding: 4px 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.ne-route__dot:hover .ne-route__tip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* ==========================================================================
+   SECTION 5: EXPLODED ANATOMY SVG POINTERS & GLASSMORPHIC TAGS
+   ========================================================================== */
+.ne-anatomy-header {
+  position: absolute;
+  top: clamp(78px, 10vh, 108px);
+  left: var(--rail-pad);
+  max-width: 340px;
+  pointer-events: none;
+}
+
+.ne-anatomy-header .ne-headline {
+  font-size: clamp(1.6rem, 2.4vw, 2.3rem);
+  margin-top: 8px;
+}
+
+.ne-anatomy-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 28;
+  pointer-events: none;
+}
+
+.ne-anatomy-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ne-pointer-line {
+  fill: none;
+  stroke: rgba(245, 242, 235, 0.34);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 0.25s ease;
+}
+
+.ne-pointer-line.is-hot {
+  stroke: var(--ember-bright);
+}
+
+.ne-pointer-dot {
+  fill: var(--ember-bright);
+  stroke: #050505;
+  stroke-width: 1.5;
+}
+
+.ne-pointer-ring {
+  fill: none;
+  stroke: rgba(245, 158, 11, 0.45);
+  stroke-width: 1;
+}
+
+.ne-tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 2px;
+  pointer-events: auto;
+  cursor: default;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  white-space: nowrap;
+}
+
+.ne-tag:hover {
+  border-color: rgba(245, 158, 11, 0.6);
+  background: rgba(18, 16, 14, 0.86);
+}
+
+.ne-tag__num {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  color: var(--ember-bright);
+}
+
+.ne-tag__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ne-tag__name {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--bone);
+}
+
+.ne-tag__spec {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+
+.ne-tag--left {
+  transform: translate(0, -50%);
+}
+
+.ne-tag--right {
+  transform: translate(-100%, -50%);
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+/* ==========================================================================
+   SECTION 6: LUXURY ORDER CARD & RESTAURANT FOOTER
+   ========================================================================== */
+.ne-order-card {
+  background: rgba(8, 8, 8, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--hairline);
+  padding: clamp(22px, 2.8vw, 36px);
+  width: min(32vw, 420px);
+  pointer-events: auto;
+}
+
+.ne-order-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.ne-order-card__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 2.3vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--bone);
+  margin: 0;
+}
+
+.ne-order-card__price {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: var(--ember-bright);
+  white-space: nowrap;
+}
+
+.ne-order-card__desc {
+  margin: 16px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--champagne);
+}
+
+.ne-order-card__meta {
+  display: flex;
+  gap: 18px;
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+
+.ne-order-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.ne-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 22px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 1px;
+  transition: transform 0.2s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.ne-btn--gold {
+  background: linear-gradient(135deg, var(--ember) 0%, var(--ember-bright) 100%);
+  color: #050505;
+  border: 1px solid var(--ember-bright);
+  font-weight: 600;
+}
+
+.ne-btn--gold:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.ne-btn--hairline {
+  background: transparent;
+  color: var(--bone);
+  border: 1px solid var(--hairline-strong);
+}
+
+.ne-btn--hairline:hover {
+  border-color: var(--bone);
+  background: rgba(245, 242, 235, 0.05);
+}
+
+/* Restaurant Hours & Address Block (Right Rail in Act 6 so center burger stays open) */
+.ne-footer-card {
+  width: min(26vw, 330px);
+  border-top: 1px solid var(--hairline);
+  padding-top: 20px;
+  text-align: right;
+  pointer-events: auto;
+}
+
+.ne-footer-card__block + .ne-footer-card__block {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+}
+
+.ne-footer-card__label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ember-bright);
+}
+
+.ne-footer-card__value {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.25;
+  color: var(--bone);
+}
+
+.ne-footer-card__sub {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--champagne);
+}
+
+/* ==========================================================================
+   INTERACTIVE MENU DRAWER & PICKUP MODAL
+   ========================================================================== */
+.ne-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(5, 5, 5, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s;
+}
+
+.ne-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.ne-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  width: min(520px, 100vw);
+  background: #080808;
+  border-left: 1px solid var(--hairline);
+  transform: translateX(100%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.ne-drawer.is-open {
+  transform: translateX(0);
+}
+
+.ne-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.ne-drawer__title {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin: 6px 0 0;
+}
+
+.ne-close {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--bone);
+  font-size: 1.15rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.ne-close:hover {
+  border-color: var(--ember-bright);
+  color: var(--ember-bright);
+}
+
+.ne-drawer__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 28px 36px;
+}
+
+.ne-menu-group + .ne-menu-group {
+  margin-top: 30px;
+}
+
+.ne-menu-group__label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ember-bright);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 14px;
+}
+
+.ne-menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(245, 242, 235, 0.06);
+}
+
+.ne-menu-item__name {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--bone);
+  margin: 0;
+}
+
+.ne-menu-item__desc {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--champagne);
+}
+
+.ne-menu-item__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ne-menu-item__price {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--bone);
+}
+
+.ne-add-btn {
+  border: 1px solid var(--hairline-strong);
+  background: transparent;
+  color: var(--ember-bright);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.ne-add-btn:hover {
+  background: var(--ember-bright);
+  color: #050505;
+  border-color: var(--ember-bright);
+}
+
+.ne-drawer__foot {
+  padding: 20px 28px;
+  border-top: 1px solid var(--hairline);
+  background: #050505;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ne-bag-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ne-bag-summary__label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+
+.ne-bag-summary__total {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--bone);
+}
+
+/* Modal for Pickup Order / Table Reservation */
+.ne-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 95;
+  width: min(480px, 92vw);
+  max-height: 90dvh;
+  overflow-y: auto;
+  transform: translate(-50%, -46%) scale(0.98);
+  background: #080808;
+  border: 1px solid var(--hairline-strong);
+  padding: 28px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+.ne-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.ne-modal__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.ne-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.ne-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ne-field label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+
+.ne-field input,
+.ne-field select {
+  background: #0d0d0d;
+  border: 1px solid var(--hairline);
+  color: var(--bone);
+  padding: 11px 13px;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.ne-field input:focus,
+.ne-field select:focus {
+  border-color: var(--ember-bright);
+}
+
+.ne-order-lines {
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ne-order-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--bone);
+}
+
+.ne-qty-btn {
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--champagne);
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  margin: 0 4px;
+}
+
+.ne-confirm-box {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.06);
+}
+
+/* ==========================================================================
+   RESPONSIVE: TABLET & MOBILE
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .ne-rail {
+    width: min(36vw, 370px);
+  }
+  .ne-order-card {
+    width: min(38vw, 370px);
+  }
+}
+
+@media (max-width: 860px) {
+  .ne-logo__tag {
+    display: none;
+  }
+
+  .ne-nav {
+    gap: 14px;
+  }
+
+  .ne-nav__link {
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+  }
+
+  .ne-nav__link--reserve {
+    padding: 6px 10px;
+  }
+
+  .ne-studio-vignette {
+    background:
+      linear-gradient(180deg, rgba(5, 5, 5, 0.85) 0%, transparent 20%, transparent 56%, rgba(5, 5, 5, 0.82) 78%, #050505 100%);
+  }
+
+  .ne-rail,
+  .ne-rail--left,
+  .ne-rail--right,
+  .ne-rail--hero {
+    left: 20px;
+    right: 36px;
+    top: auto;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: none;
+    width: auto;
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .ne-rail--right .ne-specs li {
+    flex-direction: row;
+  }
+
+  .ne-display {
+    font-size: clamp(2.5rem, 11vw, 3.6rem);
+  }
+
+  .ne-headline {
+    font-size: clamp(1.8rem, 7.5vw, 2.5rem);
+  }
+
+  .ne-body {
+    font-size: 0.9rem;
+    margin-top: 10px;
+  }
+
+  .ne-specs {
+    margin-top: 14px;
+    padding-top: 12px;
+    gap: 6px;
+    max-width: none;
+  }
+
+  .ne-scrollcue {
+    left: 20px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+
+  .ne-scrollcue__line {
+    height: 26px;
+  }
+
+  .ne-route {
+    right: 8px;
+    gap: 12px;
+  }
+
+  .ne-route__tip {
+    display: none;
+  }
+
+  /* Compact mobile anatomy layout */
+  .ne-anatomy-header {
+    top: 72px;
+    left: 20px;
+    right: 20px;
+  }
+
+  .ne-anatomy-header .ne-headline {
+    font-size: 1.35rem;
+  }
+
+  #ne-anatomy-tags.is-mobile-grid {
+    position: fixed;
+    left: 14px;
+    right: 28px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  #ne-anatomy-tags.is-mobile-grid .ne-tag {
+    position: static;
+    flex-direction: row;
+    text-align: left;
+    padding: 6px 8px;
+    gap: 7px;
+    white-space: normal;
+  }
+
+  .ne-tag__spec {
+    display: none;
+  }
+
+  .ne-tag__name {
+    font-size: 0.66rem;
+    line-height: 1.2;
+  }
+
+  .ne-order-card {
+    width: auto;
+    padding: 18px;
+  }
+
+  .ne-footer-card {
+    display: none;
+  }
+
+  .ne-mobile-footer-line {
+    display: block !important;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--hairline);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--champagne);
+  }
+}
+
+.ne-mobile-footer-line {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ne-scrollcue__line::after {
+    animation: none;
+  }
+}
+

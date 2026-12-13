@@ -1,0 +1,19 @@
+# Raw source videos
+*.mp4
+clips/
+
+# Reference skill folders & Vercel local state
+lets-scroll*
+skills/
+.vercel/
+
+# Temporary scripts & OS metadata
+*.py
+*.sh
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+node_modules/
+
+.vercel
